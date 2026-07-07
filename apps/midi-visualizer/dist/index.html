@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIDI Visualizer</title>
+    <script type="module" crossorigin src="/assets/index-CHl6C__m.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CZSejIpH.css">
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage">
+        <canvas id="visualizer"></canvas>
+        <details class="edge-menu">
+          <summary class="hamburger-btn" title="メニュー" aria-label="メニュー">☰</summary>
+          <div class="menu-panel">
+            <p id="status" class="status">MIDI 接続を押すか、キーボード A〜K でデモ演奏できます</p>
+            <div class="menu-section">
+              <h3>入力 / 再生</h3>
+              <div class="source-stack">
+                <div class="source-row">
+                  <span class="source-label">Tempo</span>
+                  <label>
+                    BPM
+                    <input id="bpm" type="number" min="30" max="300" value="120" />
+                  </label>
+                  <label>
+                    スクロール拍
+                    <input id="scroll-beats" type="number" min="1" max="16" step="0.5" value="4" />
+                  </label>
+                </div>
+
+                <div class="source-row">
+                  <span class="source-label">MIDI</span>
+                  <label>
+                    デバイス
+                    <select id="midi-device" disabled>
+                      <option value="">デバイスを選択…</option>
+                    </select>
+                  </label>
+                  <button id="connect-midi" type="button" class="menu-btn">🎹 MIDI 接続</button>
+                </div>
+
+                <div class="source-row">
+                  <span class="source-label">Mic</span>
+                  <label>
+                    デバイス
+                    <select id="mic-device" disabled>
+                      <option value="">デバイスを選択…</option>
+                    </select>
+                  </label>
+                  <label>
+                    表示
+                    <select id="mic-view">
+                      <option value="wave">Wave</option>
+                      <option value="spectrum">Spectrum</option>
+                    </select>
+                  </label>
+                  <button id="connect-mic" type="button" class="menu-btn">🎤 マイク ON/OFF</button>
+                </div>
+
+                <div class="source-row">
+                  <span class="source-label">MIDI File</span>
+                  <label class="file-label">
+                    読み込み
+                    <input id="midi-file" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" />
+                  </label>
+                  <button id="midi-file-play" type="button" class="menu-btn">▶ 再生</button>
+                </div>
+
+                <div class="source-row">
+                  <span class="source-label">Audio</span>
+                  <button id="audio-toggle" type="button" class="menu-btn">🔈 簡易音声 OFF</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-section">
+              <h3>表示</h3>
+              <div class="menu-grid">
+                <label>
+                  速度基準
+                  <select id="timing-distance" title="スクロール拍の基準となる画面距離">
+                    <option value="0.25">画面 1/4</option>
+                    <option value="0.333" selected>画面 1/3</option>
+                    <option value="0.5">画面 1/2</option>
+                    <option value="1">画面全面</option>
+                  </select>
+                </label>
+                <label>
+                  鍵盤位置
+                  <select id="keyboard-position">
+                    <option value="top">上</option>
+                    <option value="right">右</option>
+                  </select>
+                </label>
+                <label>
+                  音域
+                  <select id="note-range">
+                    <option value="88">88鍵</option>
+                    <option value="61">61鍵</option>
+                    <option value="49">49鍵</option>
+                  </select>
+                </label>
+                <label>
+                  スキン
+                  <select id="skin-preset">
+                    <option value="classic">Classic DAW</option>
+                    <option value="neon">Neon</option>
+                    <option value="pastel">Pastel</option>
+                    <option value="mono">Monochrome</option>
+                    <option value="synthwave">Synthwave</option>
+                  </select>
+                </label>
+                <label class="file-label">
+                  スキンJSON
+                  <input id="skin-import" type="file" accept=".json,application/json" />
+                </label>
+                <label class="file-label">
+                  背景画像
+                  <input id="bg-image" type="file" accept="image/*" />
+                </label>
+                <label>
+                  背景表示
+                  <select id="bg-fit">
+                    <option value="cover">cover</option>
+                    <option value="contain">contain</option>
+                    <option value="stretch">stretch</option>
+                  </select>
+                </label>
+                <label>
+                  背景透明度
+                  <input id="bg-opacity" type="number" min="0" max="1" step="0.05" value="0.45" />
+                </label>
+              </div>
+            </div>
+            <button id="reset-settings" type="button" class="menu-btn">↺ リセット</button>
+          </div>
+        </details>
+      </main>
+    </div>
+  </body>
+</html>
