@@ -1,15 +1,19 @@
-# vibe
+# vibe link hub
 
-GitHub Pages で複数アプリを配信するためのリポジトリ。
+このリポジトリで公開しているアプリへのリンク集。
 
-## Apps
+## Public Links
 
-- `apps/midi-visualizer` - MIDI visualizer
+- Home: [https://fourmisushi.github.io/vibe/](https://fourmisushi.github.io/vibe/)
+- MIDI Visualizer: [https://fourmisushi.github.io/vibe/midi-visualizer/](https://fourmisushi.github.io/vibe/midi-visualizer/)
 
-## Pages
+## App Index
 
-- Workflow: `.github/workflows/deploy-pages.yml`
-- 公開先:
-  - ルート: `https://fourmisushi.github.io/vibe/`
-  - アプリ: `https://fourmisushi.github.io/vibe/midi-visualizer/`
+- `midi-visualizer`
+  - App: [https://fourmisushi.github.io/vibe/midi-visualizer/](https://fourmisushi.github.io/vibe/midi-visualizer/)
+  - Source: `apps/midi-visualizer`
+
+## Dev Links
+
+- Pages workflow: `.github/workflows/deploy-pages.yml`
 
