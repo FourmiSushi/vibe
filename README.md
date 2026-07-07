@@ -1,6 +1,6 @@
-# vibe link hub
+# vibe
 
-このリポジトリで公開しているアプリへのリンク集。
+LLMに作らせたおもちゃ集
 
 ## Public Links
 
